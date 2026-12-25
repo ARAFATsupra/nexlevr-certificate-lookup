@@ -1,0 +1,5 @@
+[
+  {"id":"NXL-2026-001","name":"Demo Student One","domain":"Web development","issued":"2026-03-15"},
+  {"id":"NXL-2026-002","name":"Demo Student Two","domain":"Database","issued":"2026-06-20"},
+  {"id":"NXL-2026-003","name":"Demo Student Three","domain":"AI/ML","issued":"2026-09-10"}
+]

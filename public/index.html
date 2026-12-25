@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a certificate</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:480px;margin:auto;padding:48px 16px}
+input,button{font:inherit;padding:10px;border-radius:6px;border:1px solid #888}
+input{width:100%;box-sizing:border-box;margin:4px 0 12px}
+button{background:#2b46c9;color:#fff;border-color:#2b46c9;cursor:pointer}
+#result{margin-top:24px;border-left:4px solid #888;padding-left:12px;white-space:pre-line;overflow-wrap:anywhere}
+#result.ok{border-color:#198754}
+#result.bad{border-color:#d33}
+</style>
+</head>
+<body>
+<h1>Verify a certificate</h1>
+<form id="form">
+<label for="id">Certificate ID</label>
+<input id="id" required maxlength="40" placeholder="NXL-2026-001">
+<button>Verify</button>
+</form>
+<p id="result" role="status"></p>
+<script>
+const result = document.getElementById("result");
+const show = (cls, text) => { result.className = cls; result.textContent = text; };
+document.getElementById("form").onsubmit = async e => {
+  e.preventDefault();
+  show("", "Checking…");
+  try {
+    const r = await fetch("/api/verify?id=" + encodeURIComponent(document.getElementById("id").value));
+    const d = await r.json();
+    if (!d.valid) return show("bad", d.error);
+    const c = d.certificate;
+    show("ok", `Valid certificate\nName: ${c.name}\nDomain: ${c.domain}\nIssued: ${c.issued}\nID: ${c.id}`);
+  } catch {
+    show("bad", "Could not check the ID. Try again.");
+  }
+};
+</script>
+</body>
+</html>
